@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap');
+
+html[data-theme="dark"] {
+    --pico-font-family: 'Plus Jakarta Sans', sans-serif;
+    --pico-background-color: #0f0c29;
+    --pico-color: #e9e7ff;
+    --pico-primary: #c4b5fd;
+    --pico-primary-hover: #ddd6fe;
+    --pico-primary-background: #7c3aed;
+    --pico-primary-hover-background: #8b5cf6;
+    --pico-primary-border: #7c3aed;
+    --pico-primary-hover-border: #8b5cf6;
+    --pico-form-element-background-color: #1e1b3a;
+    --pico-form-element-border-color: #3b3566;
+    --pico-border-radius: 14px;
+}
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e) fixed;
+}
+main.container { padding-top: 24px; }
+
+h1 {
+    font-weight: 800;
+    background: linear-gradient(90deg, #f9a8d4, #a78bfa, #67e8f9);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+h1::first-letter { color: #fff; }
+
+form[action="/logout"] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+form[action="/logout"] button { margin: 0; padding: 8px 18px; font-size: .85rem; }
+
+article {
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    backdrop-filter: blur(10px);
+}
+article > span { font-weight: 700; font-size: 1.1rem; }
+article small { font-weight: 400; color: #a5b4fc; }
+article button {
+    padding: 10px 16px;
+    background: rgba(255,255,255,.1);
+    border: none;
+}
+button { font-weight: 700; }
+
+p:has(> a[href="/?filter=belum"]) a {
+    padding: 6px 18px;
+    border-radius: 99px;
+    background: rgba(255,255,255,.1);
+    text-decoration: none;
+    font-weight: 500;
+}
