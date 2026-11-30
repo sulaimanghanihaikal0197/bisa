@@ -14,6 +14,7 @@
         @csrf
         <fieldset role="group">
             <input name="title" placeholder="Mau ngapain hari ini?" maxlength="255" required>
+            <input type="date" name="deadline" style="max-width:180px">
             <button>Tambah</button>
         </fieldset>
     </form>
@@ -22,6 +23,11 @@
         <article style="display:flex; flex-wrap:wrap; gap:8px; align-items:center">
             <span style="flex:1">
                 @if ($todo->done) <s>{{ $todo->title }}</s> @else {{ $todo->title }} @endif
+                @if ($todo->deadline)
+                    <br><small>📅 {{ \Carbon\Carbon::parse($todo->deadline)->locale('id')->translatedFormat('d M Y') }}
+                    @if (! $todo->done && $todo->deadline < now('Asia/Jakarta')->toDateString()) ⚠️ Terlambat @endif
+                    </small>
+                @endif
             </span>
             <form method="POST" action="/todos/{{ $todo->id }}" style="margin:0">
                 @csrf @method('PATCH')
@@ -37,6 +43,7 @@
                     @csrf @method('PUT')
                     <fieldset role="group" style="margin:0">
                         <input name="title" value="{{ $todo->title }}" maxlength="255" required>
+                        <input type="date" name="deadline" value="{{ $todo->deadline }}" style="max-width:180px">
                         <button>Simpan</button>
                     </fieldset>
                 </form>
