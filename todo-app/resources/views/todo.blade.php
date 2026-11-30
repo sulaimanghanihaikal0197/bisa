@@ -9,6 +9,7 @@
 <body>
 <main class="container" style="max-width:600px">
     <h1>📝 Daftar Tugas</h1>
+    <p>Sisa tugas: <strong>{{ \Illuminate\Support\Facades\DB::table('todos')->where('done', false)->count() }}</strong></p>
 
     <form method="POST" action="/todos">
         @csrf
@@ -41,7 +42,7 @@
             </form>
             <form method="POST" action="/todos/{{ $todo->id }}" style="margin:0">
                 @csrf @method('DELETE')
-                <button class="secondary">🗑️</button>
+                <button class="secondary" onclick="return confirm('Hapus tugas ini?')">🗑️</button>
             </form>
             <details style="flex-basis:100%; margin:0">
                 <summary>✏️ Edit</summary>
