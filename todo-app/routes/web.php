@@ -5,8 +5,13 @@ use Illuminate\Support\Facades\Route;
 
 $rules = ['title' => 'required|max:255', 'deadline' => 'nullable|date'];
 
-Route::get('/', function () {
-    return view('todo', ['todos' => DB::table('todos')->orderByDesc('id')->get()]);
+Route::get('/', function (Request $request) {
+    $filter = $request->query('filter');
+    $query = DB::table('todos')->orderByDesc('id');
+    if (in_array($filter, ['belum', 'selesai'])) {
+        $query->where('done', $filter === 'selesai');
+    }
+    return view('todo', ['todos' => $query->get()]);
 });
 
 Route::post('/todos', function (Request $request) use ($rules) {

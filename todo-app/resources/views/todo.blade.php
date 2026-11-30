@@ -19,6 +19,12 @@
         </fieldset>
     </form>
 
+    <p style="display:flex; gap:16px">
+        <a href="/">Semua</a>
+        <a href="/?filter=belum">Belum</a>
+        <a href="/?filter=selesai">Selesai</a>
+    </p>
+
     @forelse ($todos as $todo)
         <article style="display:flex; flex-wrap:wrap; gap:8px; align-items:center">
             <span style="flex:1">
