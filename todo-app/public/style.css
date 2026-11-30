@@ -69,3 +69,36 @@ main.container::before {
     background: url('/tugas.jpg') center 21% / 100% auto no-repeat;
     box-shadow: 0 16px 40px rgba(0,0,0,.35);
 }
+
+/* latar layar penuh halaman daftar tugas */
+body:has(form[action="/todos"]) { background: #12050a; }
+body:has(form[action="/todos"])::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(rgba(10,0,4,.35), rgba(10,0,4,.45)),
+        url('/konser.jpg') center 78% / cover no-repeat;
+}
+body:has(form[action="/todos"]) main.container::before { display: none; }
+html[data-theme="dark"] body:has(form[action="/todos"]) {
+    --pico-primary: #fecaca;
+    --pico-primary-hover: #fff;
+    --pico-primary-background: #dc2626;
+    --pico-primary-hover-background: #ef4444;
+    --pico-primary-border: #dc2626;
+    --pico-primary-hover-border: #ef4444;
+    --pico-primary-focus: rgba(239,68,68,.35);
+    --pico-form-element-background-color: rgba(20,4,8,.8);
+    --pico-form-element-border-color: rgba(254,202,202,.25);
+    --pico-form-element-active-border-color: #f87171;
+    --pico-color: #fff1f2;
+}
+body:has(form[action="/todos"]) h1 { background: none; color: #fff; }
+body:has(form[action="/todos"]) main > p { text-shadow: 0 2px 8px #000; }
+body:has(form[action="/todos"]) article {
+    background: rgba(18,3,7,.72);
+    border-color: rgba(254,202,202,.18);
+}
+body:has(form[action="/todos"]) article small { color: #fca5a5; }
