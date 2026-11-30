@@ -8,8 +8,13 @@
 </head>
 <body>
 <main class="container" style="max-width:600px">
+    <form method="POST" action="/logout" style="text-align:right">
+        @csrf
+        <small>Halo, {{ auth()->user()->name }}</small>
+        <button class="secondary" style="width:auto">Logout</button>
+    </form>
     <h1>📝 Daftar Tugas</h1>
-    <p>Sisa tugas: <strong>{{ \Illuminate\Support\Facades\DB::table('todos')->where('done', false)->count() }}</strong></p>
+    <p>Sisa tugas: <strong>{{ \Illuminate\Support\Facades\DB::table('todos')->where('user_id', auth()->id())->where('done', false)->count() }}</strong></p>
 
     <form method="POST" action="/todos">
         @csrf
