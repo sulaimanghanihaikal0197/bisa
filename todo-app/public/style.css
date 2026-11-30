@@ -59,3 +59,13 @@ p:has(> a[href="/?filter=belum"]) a {
     text-decoration: none;
     font-weight: 500;
 }
+
+main.container::before {
+    content: "";
+    display: block;
+    aspect-ratio: 736 / 235;
+    margin-bottom: 20px;
+    border-radius: 24px;
+    background: url('/tugas.jpg') center 21% / 100% auto no-repeat;
+    box-shadow: 0 16px 40px rgba(0,0,0,.35);
+}
