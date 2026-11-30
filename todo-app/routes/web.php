@@ -1,0 +1,25 @@
+<?php
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return view('todo', ['todos' => DB::table('todos')->orderByDesc('id')->get()]);
+});
+
+Route::post('/todos', function (Request $request) {
+    $data = $request->validate(['title' => 'required|max:255']);
+    DB::table('todos')->insert($data);
+    return redirect()->away('/');
+});
+
+Route::patch('/todos/{id}', function (int $id) {
+    $todo = DB::table('todos')->where('id', $id);
+    $todo->update(['done' => ! $todo->value('done')]);
+    return redirect()->away('/');
+});
+
+Route::delete('/todos/{id}', function (int $id) {
+    DB::table('todos')->where('id', $id)->delete();
+    return redirect()->away('/');
+});

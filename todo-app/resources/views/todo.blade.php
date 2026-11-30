@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Daftar Tugas</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+</head>
+<body>
+<main class="container" style="max-width:600px">
+    <h1>📝 Daftar Tugas</h1>
+
+    <form method="POST" action="/todos">
+        @csrf
+        <fieldset role="group">
+            <input name="title" placeholder="Mau ngapain hari ini?" maxlength="255" required>
+            <button>Tambah</button>
+        </fieldset>
+    </form>
+
+    @forelse ($todos as $todo)
+        <article style="display:flex; gap:8px; align-items:center">
+            <span style="flex:1">
+                @if ($todo->done) <s>{{ $todo->title }}</s> @else {{ $todo->title }} @endif
+            </span>
+            <form method="POST" action="/todos/{{ $todo->id }}" style="margin:0">
+                @csrf @method('PATCH')
+                <button>{{ $todo->done ? '↩️' : '✅' }}</button>
+            </form>
+            <form method="POST" action="/todos/{{ $todo->id }}" style="margin:0">
+                @csrf @method('DELETE')
+                <button class="secondary">🗑️</button>
+            </form>
+        </article>
+    @empty
+        <p>Belum ada tugas.</p>
+    @endforelse
+</main>
+</body>
+</html>
