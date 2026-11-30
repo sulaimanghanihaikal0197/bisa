@@ -23,3 +23,9 @@ Route::delete('/todos/{id}', function (int $id) {
     DB::table('todos')->where('id', $id)->delete();
     return redirect()->away('/');
 });
+
+Route::put('/todos/{id}', function (Request $request, int $id) {
+    $data = $request->validate(['title' => 'required|max:255']);
+    DB::table('todos')->where('id', $id)->update($data);
+    return redirect()->away('/');
+});

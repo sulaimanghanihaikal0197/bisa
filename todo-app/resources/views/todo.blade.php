@@ -19,7 +19,7 @@
     </form>
 
     @forelse ($todos as $todo)
-        <article style="display:flex; gap:8px; align-items:center">
+        <article style="display:flex; flex-wrap:wrap; gap:8px; align-items:center">
             <span style="flex:1">
                 @if ($todo->done) <s>{{ $todo->title }}</s> @else {{ $todo->title }} @endif
             </span>
@@ -31,6 +31,16 @@
                 @csrf @method('DELETE')
                 <button class="secondary">🗑️</button>
             </form>
+            <details style="flex-basis:100%; margin:0">
+                <summary>✏️ Edit</summary>
+                <form method="POST" action="/todos/{{ $todo->id }}" style="margin:0">
+                    @csrf @method('PUT')
+                    <fieldset role="group" style="margin:0">
+                        <input name="title" value="{{ $todo->title }}" maxlength="255" required>
+                        <button>Simpan</button>
+                    </fieldset>
+                </form>
+            </details>
         </article>
     @empty
         <p>Belum ada tugas.</p>
